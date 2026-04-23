@@ -1,0 +1,31 @@
+name: Test CloudFront Access
+
+on:
+  workflow_dispatch:  # Lets you run it manually
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check runner IP
+        run: |
+          echo "=== Runner IP ==="
+          curl -s https://ipinfo.io/json
+          echo ""
+
+      - name: Test Ada Derana RSS
+        run: |
+          echo "=== Ada Derana RSS ==="
+          curl -s -o /tmp/ada.html -w "Status: %{http_code}\nLength: %{size_download}\n" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+            https://www.adaderana.lk/rss.php
+          echo "First 500 chars:"
+          head -c 500 /tmp/ada.html
+
+      - name: Test Ada Derana homepage
+        run: |
+          echo ""
+          echo "=== Ada Derana homepage ==="
+          curl -s -o /tmp/home.html -w "Status: %{http_code}\nLength: %{size_download}\n" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" \
+            https://www.adaderana.lk/
